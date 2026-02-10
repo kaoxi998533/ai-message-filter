@@ -1,0 +1,60 @@
+{
+    "version": "0.1.0",
+    "server": {
+        "port": 3000,
+        "host": "127.0.0.1",
+        "auth_token": "YOUR_SECURE_TOKEN_HERE_CHANGE_ME_123456789"
+    },
+    "database": {
+        "type": "sqlite",
+        "path": "./data/inboxguard.db"
+    },
+    "ai": {
+        "provider": "local",
+        "model": "gpt-4o-mini",
+        "fallback_to_local": true
+    },
+    "filters": {
+        "quiet_hours": {
+            "enabled": true,
+            "start": "23:00",
+            "end": "07:00",
+            "timezone": "Asia/Shanghai",
+            "allow_critical": true
+        },
+        "importance_thresholds": {
+            "critical": 0.8,
+            "high": 0.6,
+            "medium": 0.4,
+            "low": 0
+        },
+        "rate_limiting": {
+            "max_notifications_per_hour": 10,
+            "max_notifications_per_day": 100,
+            "duplicate_window_minutes": 5
+        }
+    },
+    "notifications": {
+        "push": {
+            "enabled": false,
+            "provider": "ntfy"
+        }
+    },
+    "platforms": {
+        "telegram": {
+            "enabled": true,
+            "api_id": 32123634,
+            "api_hash": "38961d67276048960de8edc49082598b",
+            "session_string": "1BQANOTEuMTA4LjU2LjE5MQG7l8Z9ILg9pfTwnBJLgxW6VG0z1cdtFFMHcbB4zBooba6GJHpRvISg9iSXGTinPKoXMGfiqTB0oVj57Ku2u+Hff4aMxF2kmLrG//8nZKscIQnjUtzfYTOFcgkDPTJ9YIco0RtnoocsVfYmihnriWCywBjFQidXcti5QZa6foUlrhlQFE0kqjR0wQ/ZXfqFjTOcL3N7CTADchmrW+cPakTWsoxeNAf6S1O8WJGFeHsx1+dHlEBrPUePJkuSSwI2/Gj1x+Qm5lbCiiX9hHfDBOccu/JodsX6dubJn13YV6WRkZHAjUI8EiaO3K+jwTRrbzchNYOVJj1PVLXi8QnVd/OwNA=="
+        },
+        "discord": {
+            "enabled": false
+        },
+        "slack": {
+            "enabled": false
+        },
+        "whatsapp": {
+            "enabled": false
+        }
+    }
+}
